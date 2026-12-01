@@ -25,6 +25,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75210578_3dea65a7",
+        "filename": "java/com/google/gitiles/lean/LeanHtml.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:47Z",
+      "side": 1,
+      "message": "Done. I removed the unused 5-argument tryRenderMarkdownSafeHtml overload so only the 7-argument bounded variant remains.",
+      "parentUuid": "8867508b_91654880",
+      "range": {
+        "startLine": 879,
+        "startChar": 0,
+        "endLine": 887,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "dbafb8943ffbbc2d638ff5ab27405c2db8bb54cc",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5281c5fb_addba25d",
@@ -38,6 +63,31 @@
       "writtenOn": "2026-11-23T20:54:54Z",
       "side": 1,
       "message": "Setting `exhausted \u003d true` whenever `blockCount \u003e MAX_REQUEST_BLOCKS - blocksUsed` permanently exhausts the request budget on a single oversized file, unlike `canAttempt`, `beginInputCheck`, `tryConsumeMarkdown`, and `tryConsumePrettify`. In child change 658568 (`HtmlDiffFormatter` and `LeanHtml.renderDiff`), a single large diff file exceeding the remaining block budget will then suppress rich rendering and toggle links for all remaining small files in the request. Remove `exhausted \u003d true;` here since `isCpuDeadlineExceeded()` already marks the budget exhausted on CPU expiry.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "dbafb8943ffbbc2d638ff5ab27405c2db8bb54cc",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b8b810_12e6e410",
+        "filename": "java/com/google/gitiles/lean/LeanRequestBudget.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:47Z",
+      "side": 1,
+      "message": "Done. I removed exhausted \u003d true from tryConsumeBlocks so overflowing the block cap rejects the oversize file cleanly without exhausting smaller checks while CPU budget remains (isCpuDeadlineExceeded still marks exhausted on CPU expiry), and added unit coverage in LeanRenderingTest.",
+      "parentUuid": "5281c5fb_addba25d",
       "range": {
         "startLine": 285,
         "startChar": 0,
@@ -73,6 +123,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3cd15f3_0dc0a269",
+        "filename": "java/com/google/gitiles/lean/LeanSecurity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:47Z",
+      "side": 1,
+      "message": "Done. I forced markdown.blocknote, markdown.frontmatter, and markdown.multicolumn to false alongside mermaid, safehtml, namedanchor, toc, and allowiframe in leanMarkdownConfig, updated the docstring, and added LeanHtmlSecurityTest.hardenedMarkdownConfigDisablesDangerousExtensions.",
+      "parentUuid": "85ab047c_461b8e9e",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "dbafb8943ffbbc2d638ff5ab27405c2db8bb54cc",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbf520f8_604a15b9",
@@ -86,6 +161,31 @@
       "writtenOn": "2026-11-23T20:54:54Z",
       "side": 1,
       "message": "Returning `null` when `budget.isCpuDeadlineExceeded()` at lines 408 and 420 makes `BoundedMarkdownWriter.finish()`\u0027s CPU check unreachable and causes `LeanHtml.tryRenderMarkdownSafeHtml` (lines 919-935) to treat CPU expiry as a normal Markdown fallback, rendering `\u003cpre\u003e\u003ccode\u003e` and continuing for up to 63 more blocks instead of aborting immediately. Throw `OutputLimitExceeded.INSTANCE` at line 408 (and remove the duplicate `return null` check at lines 419-421 so `writer.finish()` throws directly), and also throw `OutputLimitExceeded.INSTANCE` in `LeanHtml.tryRenderMarkdownSafeHtml` if CPU expires when `tryConsumeMarkdown` returns `false`.",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "dbafb8943ffbbc2d638ff5ab27405c2db8bb54cc",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b52b612_b2d2e3c0",
+        "filename": "java/com/google/gitiles/lean/LeanSecurity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:47Z",
+      "side": 1,
+      "message": "Done. I updated LeanSecurity.renderHardenedMarkdown to throw OutputLimitExceeded.INSTANCE directly on CPU deadline expiry (dropping the duplicate post-render check now that writer.finish() checks it) and updated LeanHtml.tryRenderMarkdownSafeHtml to throw OutputLimitExceeded.INSTANCE when tryConsumeMarkdown rejects due to CPU expiry instead of falling back to \u003cpre\u003e\u003ccode\u003e, with direct tests in LeanRenderingTest.",
+      "parentUuid": "dbf520f8_604a15b9",
       "range": {
         "startLine": 407,
         "startChar": 0,
@@ -121,6 +221,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b910843b_64d9668e",
+        "filename": "java/com/google/gitiles/lean/LeanSecurity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:47Z",
+      "side": 1,
+      "message": "Done. I excluded Unicode MODIFIER_LETTER code points in U+1D00..U+1DBF from isConfusableLatinOrSymbol so Mathlib superscripts such as sᶜ, Cᵒᵖ, Rᵐᵒᵖ, Aᵀ, Aᴴ, and Gᵃᵇ stay unflagged while small-capital letters like ᴄ remain caught, and removed standalone ν (U+03BD) and ℓ (U+2113) from the unconditional sets so isHomoglyphDeclName flags them only when mixed with Latin identifiers. Updated LeanHtmlSecurityTest to cover all of these cases.",
+      "parentUuid": "55877133_e85906e6",
+      "range": {
+        "startLine": 731,
+        "startChar": 0,
+        "endLine": 752,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "dbafb8943ffbbc2d638ff5ab27405c2db8bb54cc",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ba1ebf2_4beb17eb",
@@ -134,6 +259,31 @@
       "writtenOn": "2026-11-23T20:54:54Z",
       "side": 1,
       "message": "`LeanParser.parse` also populates `block.markdownContent()` on regular `COMMENT` and `SECTION_BANNER` blocks, which `LeanHtml` renders as escaped plain text rather than Markdown. Because this check does not filter to `LeanBlockType.MODULE_DOC`, plain-ASCII comments or section banners mentioning literal entities like `\u0026rlm;`, `\u0026shy;`, or `\u0026it;` trigger a false-positive `LeanTrojanBanner`. Please gate this branch on `block.type() \u003d\u003d LeanBlockType.MODULE_DOC \u0026\u0026 block.markdownContent() !\u003d null`.",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 884,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "dbafb8943ffbbc2d638ff5ab27405c2db8bb54cc",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb92ce20_a08bbd8e",
+        "filename": "java/com/google/gitiles/lean/LeanSecurity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:47Z",
+      "side": 1,
+      "message": "Done. I gated block.markdownContent() scanning in scanDocstringEntities on block.type() \u003d\u003d LeanBlockType.MODULE_DOC so regular comments and section banners mentioning HTML entity syntax are not scanned, and added LeanHtmlSecurityTest.plainCommentsAndBannersDoNotScanHtmlEntities.",
+      "parentUuid": "3ba1ebf2_4beb17eb",
       "range": {
         "startLine": 880,
         "startChar": 0,
@@ -169,6 +319,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "128fc3f8_14890451",
+        "filename": "java/com/google/gitiles/lean/LeanSecurity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:47Z",
+      "side": 1,
+      "message": "Done. I deleted scanGuillemetHomoglyphs and its duplicate lexer helpers and wired scanCodeHomoglyphs to LeanLexer.extractGuillemetIdentifiersForHygiene so expression and interpolation guillemets share LeanLexer\u0027s comment, raw-string, and InterpCmdState logic, with non-declaration tests in LeanHtmlSecurityTest covering expressions, s! and println! interpolations, comments, plain strings, and raw strings.",
+      "parentUuid": "678c2dd6_ad0e53c2",
+      "range": {
+        "startLine": 1194,
+        "startChar": 0,
+        "endLine": 1352,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "dbafb8943ffbbc2d638ff5ab27405c2db8bb54cc",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f54b821_891612f5",
@@ -182,6 +357,31 @@
       "writtenOn": "2026-11-23T20:54:54Z",
       "side": 1,
       "message": "`exceedsMarkdownNestingLimit` has three bypasses that defeat the new Markdown DoS caps. First, a container-scoped fence like `\u003e ```\\n` or `- ```\\n` (or an indented list fence) sets `inFence \u003d true` and never clears it when the blockquote or list ends, skipping every nesting, heading, pipe, and delimiter check for the rest of a 128 KiB docstring. Second, `\u003e` opens a blockquote unconditionally in CommonMark without trailing whitespace or another `\u003e`, so `\"\u003e- \".repeat(2000)` exits `atLineStart` with depth 0 (staying under 8,192 AST nodes) and `\u003e# ...` skips ATX heading counting. Third, `leadingSpaces` is never reset after container markers (so `   \u003e # ...` and `\u003e \u003e \u003e \u003e # ...` fail `leadingSpaces \u003c\u003d 3`), Setext checks only charge `prevLineLen` rather than full paragraph length, and `isSetextHeadingUnderline` misses quoted underlines (`\u003e \u003d\u003d\u003d`), letting nested headings blow up `TocFormatter.setRoot` (which `MarkdownToHtml.renderToHtml` runs unconditionally). Please enter `inFence` only at top level (`lineQuoteOrListDepth \u003d\u003d 0` and `leadingSpaces \u003d\u003d 0`), handle `c \u003d\u003d \u0027\u003e\u0027` unconditionally while resetting `leadingSpaces \u003d 0` after container markers, and enforce heading count and total heading-text caps on the parsed AST in `LeanHtml.rewriteOpaqueMarkdownNodes` before rendering.",
+      "range": {
+        "startLine": 1645,
+        "startChar": 0,
+        "endLine": 1706,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "dbafb8943ffbbc2d638ff5ab27405c2db8bb54cc",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5d3e13_c0b7af80",
+        "filename": "java/com/google/gitiles/lean/LeanSecurity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:47Z",
+      "side": 1,
+      "message": "Done. I updated exceedsMarkdownNestingLimit to open fenced code blocks only at top level (lineQuoteOrListDepth \u003d\u003d 0 and leadingSpaces \u003d\u003d 0), handle \u0027\u003e\u0027 unconditionally with leadingSpaces reset to 0 after container markers, track full multi-line paragraph lengths and quoted underlines for Setext heading caps, and also enforce MAX_MARKDOWN_HEADINGS / MAX_MARKDOWN_HEADING_CHARS / MAX_MARKDOWN_TOTAL_HEADING_CHARS on the parsed CommonMark AST in LeanHtml.rewriteOpaqueMarkdownNodes before rendering, with tests in LeanHtmlSecurityTest.",
+      "parentUuid": "0f54b821_891612f5",
       "range": {
         "startLine": 1645,
         "startChar": 0,
@@ -217,6 +417,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "468162ff_7b927530",
+        "filename": "javatests/com/google/gitiles/lean/LeanHtmlSecurityTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:47Z",
+      "side": 1,
+      "message": "Done. I added a small [TOC] docstring test with markdown.toc enabled asserting the heading renders without class\u003d\"toc\", raised tinyOut\u0027s maxOutputChars cap to 2,700, and removed the conditional guard so the \u003cpre\u003e\u003ccode\u003e fallback assertions always run.",
+      "parentUuid": "5631d8b6_95d7eb7b",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 756,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "dbafb8943ffbbc2d638ff5ab27405c2db8bb54cc",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad411188_26f08821",
@@ -230,6 +455,31 @@
       "writtenOn": "2026-11-23T20:54:54Z",
       "side": 1,
       "message": "Lines 394-398 note that a rejected scan does not exhaust smaller checks, but `scanBytesUsed` is already saturated at 2,048 before `beginInputCheck(0, 1)` fails and `budget.isExhausted()` is never asserted false. In addition, core `LeanRequestBudget` and 7-argument `LeanHtml.renderBlob` paths still lack direct test coverage in this change (CPU deadline abort inside `renderBlob` and `BoundedMarkdownWriter`, `tryConsumeBlocks`, cumulative Markdown and Prettify char caps, throwing or negative `readClock()`, zero-cap initialization, and `recordOutcome`). Please test partial-cap non-exhaustion here (rejecting an oversized scan while capacity remains, asserting `!budget.isExhausted()`, then succeeding on a smaller scan) and add unit tests using `LeanRequestBudget.forTesting` covering those remaining budget and `renderBlob` abort paths.",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "dbafb8943ffbbc2d638ff5ab27405c2db8bb54cc",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9743576_603570f9",
+        "filename": "javatests/com/google/gitiles/lean/LeanRenderingTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:47Z",
+      "side": 1,
+      "message": "Done. I fixed requestBudgetTracksScanCapAndToggleLinks to reject an oversized scan while capacity remains, assert !budget.isExhausted(), and then succeed on a smaller scan, and added unit tests covering tryConsumeBlocks, cumulative Markdown and Prettify caps, throwing/negative clocks, zero-cap initialization, recordOutcome, and immediate CPU deadline aborts in LeanHtml.renderBlob and BoundedMarkdownWriter.",
+      "parentUuid": "ad411188_26f08821",
       "range": {
         "startLine": 385,
         "startChar": 0,
