@@ -25,6 +25,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d83dcd_42856f33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:52Z",
+      "side": 1,
+      "message": "Done. I updated the commit message to clarify that UTF-8 BOMs are accepted while UTF-16/UTF-32 BOMs and invalid UTF-8 inputs fall back to Gitiles\u0027 plain diff.",
+      "parentUuid": "2120ba34_63f79d54",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "8e73b7667c961b4ec03ba8d5617fd5736d9810c1",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acea7bc0_5918dba4",
@@ -38,6 +63,31 @@
       "writtenOn": "2026-11-23T20:55:09Z",
       "side": 1,
       "message": "Since this change lands in the public upstream gitiles repository and the screenshot links are already posted on the review thread, could we drop the Screenshots (Googlers only) block from the commit message so internal Drive links are not baked into public Git history?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "8e73b7667c961b4ec03ba8d5617fd5736d9810c1",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92eee117_9aabe274",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:52Z",
+      "side": 1,
+      "message": "Done. I removed the Screenshots (Googlers only) block from the commit message.",
+      "parentUuid": "acea7bc0_5918dba4",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -91,6 +141,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91f9387_d98bec44",
+        "filename": "java/com/google/gitiles/HtmlDiffFormatter.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:52Z",
+      "side": 1,
+      "message": "Done. I updated passesLeanInputGuards to capture the check result before finally calling endInputCheck and return passed \u0026\u0026 !leanBudget.isExhausted(), and added DiffServletTest coverage with HtmlDiffFormatter and a budget expiring inside endInputCheck for both ?lean\u003d0 and rendered modes.",
+      "parentUuid": "1495f813_b2519f15",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "8e73b7667c961b4ec03ba8d5617fd5736d9810c1",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6020452d_9b968960",
@@ -104,6 +179,31 @@
       "writtenOn": "2026-11-23T20:55:09Z",
       "side": 1,
       "message": "Checking blocksA.size() \u003e MAX_RENDER_BLOCKS (and blocksB.size() \u003e MAX_RENDER_BLOCKS on line 319) before activeBudget.tryConsumeBlocks(...) short-circuits cumulative block accounting on oversize-block files. Because rendered stays false in recordOutcome, a multi-file commit of small micro-block files (\u003e25k blocks each) leaves blocksUsed at 0 and exhausted false, bypassing the 32,000-block request cap until hitting the scan or CPU limit. Call !activeBudget.tryConsumeBlocks(...) first on both sides so oversize-block files are still charged against the request budget.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "8e73b7667c961b4ec03ba8d5617fd5736d9810c1",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98fc015_7bec132a",
+        "filename": "java/com/google/gitiles/lean/LeanHtml.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:52Z",
+      "side": 1,
+      "message": "Done. I updated LeanHtml.renderDiff (and renderBlob) to call tryConsumeBlocks before checking \u003e MAX_RENDER_BLOCKS so an over-cap diff still charges the cumulative request block budget, and added LeanDiffAdversarialTest.renderDiffChargesOverMaxRenderBlocksDiffAgainstCumulativeBudget.",
+      "parentUuid": "6020452d_9b968960",
       "range": {
         "startLine": 314,
         "startChar": 0,
@@ -139,6 +239,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5ee9f6_84b4d600",
+        "filename": "java/com/google/gitiles/lean/LeanHtml.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:52Z",
+      "side": 1,
+      "message": "Done. I updated hasWhitespaceOnlyFieldChange to compare Strings.nullToEmpty(l.comment()).equals(Strings.nullToEmpty(r.comment())) and added LeanDiffAdversarialTest.structureWhitespaceOnlyAndEmptyCommentEditsFallBackToRawLines covering both whitespace-only and empty-comment field edits.",
+      "parentUuid": "72b01fce_e998ba86",
+      "range": {
+        "startLine": 1615,
+        "startChar": 0,
+        "endLine": 1615,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "8e73b7667c961b4ec03ba8d5617fd5736d9810c1",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c49b3d6b_7212345c",
@@ -152,6 +277,31 @@
       "writtenOn": "2026-11-23T20:55:09Z",
       "side": 1,
       "message": "Every ineligible-mode fixture in this test (Sub.lean, SymEdit.lean, SymAdd.lean, and the added symlink half of FileToSym.lean) has an ineligible newMode, so deleting the new oldMode checks at HtmlDiffFormatter.java lines 207 and 211 still passes all tests. Please add a deleted symlink (SYMLINK to MISSING) or symlink-to-regular-file case to cover oldMode eligibility, and verify that FileToSym.lean renders old_file in LeanDiff and Main.lean in Diff-unified rather than checking counts alone.",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "8e73b7667c961b4ec03ba8d5617fd5736d9810c1",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b8f6d2_6f622ebf",
+        "filename": "javatests/com/google/gitiles/DiffServletTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:52Z",
+      "side": 1,
+      "message": "Done. I added deleted-symlink (SYMLINK to MISSING) and symlink-to-regular-file cases to cover oldMode eligibility, and updated the FileToSym.lean assertions to verify old_file renders in LeanDiff and Main.lean renders in Diff-unified.",
+      "parentUuid": "c49b3d6b_7212345c",
       "range": {
         "startLine": 431,
         "startChar": 0,
@@ -187,6 +337,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6da951_2a908aba",
+        "filename": "javatests/com/google/gitiles/DiffServletTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:52Z",
+      "side": 1,
+      "message": "Done. I updated the comment to accurately describe JGit RawText.load classifying bare-CR blobs as PatchType.BINARY (alongside asserting withinInputCaps returns false on it) and added an LF-only MAX_LINES + 1 fixture within MAX_BYTES to cover the MAX_LINES input guard.",
+      "parentUuid": "2cae03ec_05402025",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "8e73b7667c961b4ec03ba8d5617fd5736d9810c1",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6554a4c1_6b0458cd",
@@ -211,6 +386,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eff907a_311566fe",
+        "filename": "javatests/com/google/gitiles/lean/LeanHtmlTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:52Z",
+      "side": 1,
+      "message": "Done. I added a multiline interpolated s!\"...\" string diff case and a reflowed raw module docstring diff that routes through renderRawCodeStripDiff/renderRawLinesWithClass, asserting multiline string highlighting and multi-line comment token propagation across lines.",
+      "parentUuid": "6554a4c1_6b0458cd",
+      "range": {
+        "startLine": 777,
+        "startChar": 0,
+        "endLine": 827,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "8e73b7667c961b4ec03ba8d5617fd5736d9810c1",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbcbcb17_b5cab35e",
@@ -224,6 +424,31 @@
       "writtenOn": "2026-11-23T20:55:09Z",
       "side": 1,
       "message": "PathDetail.soy loads [$staticUrls.LEAN_CSS_URL, $staticUrls.DOC_CSS_URL, $staticUrls.PRETTIFY_CSS_URL] for Lean blobs, whereas DiffDetail.soy only loads $staticUrls.LEAN_CSS_URL. Because LeanHtml.renderDiff uses the same MarkdownToHtml pipeline for Lean docstrings, Prettify fenced-code spans (.kwd, .str, .com) and doc.css Markdown blocks (.note, .promo, .aside, .cols) lose their styling in diff views unless DOC_CSS_URL and PRETTIFY_CSS_URL are included here too.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "8e73b7667c961b4ec03ba8d5617fd5736d9810c1",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03aa84ad_a8ddb211",
+        "filename": "resources/com/google/gitiles/templates/DiffDetail.soy",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:52Z",
+      "side": 1,
+      "message": "Done. I included $staticUrls.DOC_CSS_URL and $staticUrls.PRETTIFY_CSS_URL alongside $staticUrls.LEAN_CSS_URL when $leanCss is true in DiffDetail.soy, and added assertions in DiffServletTest checking that doc.css and prettify.css are loaded on Lean diffs and omitted on ?lean\u003d0.",
+      "parentUuid": "cbcbcb17_b5cab35e",
       "range": {
         "startLine": 33,
         "startChar": 0,
