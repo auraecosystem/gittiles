@@ -25,6 +25,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16db449a_d1b551c8",
+        "filename": "java/com/google/gitiles/lean/LeanParser.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:42Z",
+      "side": 1,
+      "message": "Done. I updated top-level import parsing in LeanParser to parse from startCol even when colOffset \u003e 0 (slicing from colOffset on the first line), removed the unused 1-arg parseImportLine overload, and added tests for post-block-comment, back-to-back, and indented imports in LeanParserAdversarialTest.",
+      "parentUuid": "3c1b6ecc_bef7fda9",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "654afc2ef0aed887da43f3359c94f4ae529afe72",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0326ce46_df7b29c0",
@@ -38,6 +63,31 @@
       "writtenOn": "2026-11-23T20:54:22Z",
       "side": 1,
       "message": "Stripping fullLine from column 0 instead of colOffset regresses from lean-diff-util.ts when a closed multi-line block comment or multi-line attribute ends on the same line as a scoping directive like \"open ... in\" or \"set_option ... in\". If anything before colOffset on that closing line opens a line comment or string literal (such as a multi-line attribute closing a string before \"] open Nat in theorem bad : False :\u003d by sorry\"), stripLeanCommentsAndStrings blanks the rest of the line, so findStandaloneInEnd returns -1 and swallows the trailing declaration into the directive. Caching cachedStrippedStartCol alongside cachedStrippedRow and stripping from colOffset on cache miss preserves O(N) runtime, eliminates bomShift (currently unexercised by bomEveryLine), and restores parity; please also add a regression test for this case.",
+      "range": {
+        "startLine": 892,
+        "startChar": 0,
+        "endLine": 903,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "654afc2ef0aed887da43f3359c94f4ae529afe72",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c49d4f_32960d67",
+        "filename": "java/com/google/gitiles/lean/LeanParser.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:42Z",
+      "side": 1,
+      "message": "Done. I replaced cachedStrippedFullLine and bomShift with cachedStrippedStartCol and cachedStrippedSlice, stripping from colOffset on cache miss so prior text before colOffset does not hide \u0027open ... in\u0027 while keeping repeated \u0027open ... in\u0027 lines O(N), and added a \u0027] open Nat in\u0027 regression test in LeanParserAdversarialTest.",
+      "parentUuid": "0326ce46_df7b29c0",
       "range": {
         "startLine": 892,
         "startChar": 0,
@@ -73,6 +123,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f78708_c103d4a4",
+        "filename": "java/com/google/gitiles/lean/LeanParser.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:42Z",
+      "side": 1,
+      "message": "Done. I added an early return of new DerivingSplit(lines, null) when count \u003d\u003d 0 in parseDerivingClause so unparsed deriving lines stay in bodyLines, and added a regression test in LeanParserAdversarialTest.",
+      "parentUuid": "c91d46b0_7b635b70",
+      "range": {
+        "startLine": 1576,
+        "startChar": 0,
+        "endLine": 1580,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "654afc2ef0aed887da43f3359c94f4ae529afe72",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68c92dbe_49027fbb",
@@ -86,6 +161,31 @@
       "writtenOn": "2026-11-23T20:54:22Z",
       "side": 1,
       "message": "parseStructureFields (here) and parseInductiveConstructors (lines 1738 to 1741) advance LeanLexer across each line, discard its 1:1 offset-preserving stripped output, and still call the naive boolean-inString scanners (findTopLevelAssign, splitLineComment, and splitTopLevelPipes). Because those guards only bail out when a literal, comment, or interpolation brace stays open at EOL, a closed same-line interpolated string containing a char quote or nested string (for example, an inductive constructor with s!\"{ \u0027\"\u0027 }) | fake : E\" or a structure field with s!\"{ \u0027\"\u0027 }\" before a trailing line comment) passes advanceLeanLexState cleanly and then inverts inString, splitting fake constructors out of strings or truncating field values and comments. Please derive top-level comment, assignment, and pipe positions from the stripped line returned by advanceLeanLexState (or fall back to raw bodyLines on interpolated strings), and add tests covering both same-line and multi-line interpolated strings inside structure and inductive bodies.",
+      "range": {
+        "startLine": 1593,
+        "startChar": 0,
+        "endLine": 1596,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "654afc2ef0aed887da43f3359c94f4ae529afe72",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c15b5f1_a89f6620",
+        "filename": "java/com/google/gitiles/lean/LeanParser.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:42Z",
+      "side": 1,
+      "message": "Done. I updated parseDerivingClause, parseStructureFields, and parseInductiveConstructors to derive comment columns, top-level \u0027:\u003d\u0027, and top-level \u0027|\u0027 from LeanLexer.advanceLeanLexState\u0027s stripped output, deleted the redundant boolean-inString scanners, and added tests for both same-line and multi-line interpolated strings inside structure and inductive bodies.",
+      "parentUuid": "68c92dbe_49027fbb",
       "range": {
         "startLine": 1593,
         "startChar": 0,
@@ -121,6 +221,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d058398_41338946",
+        "filename": "java/com/google/gitiles/lean/LeanParser.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2287,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:42Z",
+      "side": 1,
+      "message": "Done. I removed the unreachable LeanLexer.isDividerCommentLine(line) check in shouldBreakDeclOnCommand.",
+      "parentUuid": "26449a44_f77b7f1c",
+      "range": {
+        "startLine": 2274,
+        "startChar": 0,
+        "endLine": 2287,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "654afc2ef0aed887da43f3359c94f4ae529afe72",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d016877a_a0e9fbb3",
@@ -134,6 +259,31 @@
       "writtenOn": "2026-11-23T20:54:22Z",
       "side": 1,
       "message": "Asserting the 6-way OR on lines 329 to 336 does not verify which flag each hazard token sets, leaving scanHazardMask\u0027s partial bit (LeanHygiene.java:107-109) unverified across the suite because all other partial tests pass \"partial\" via modifiers. In addition, despite the test name, every call here uses single-line codeLines with empty pendingAttrs, leaving the pendingAttrs-only fast path (LeanHygiene.java:151-152), hazards inside pendingAttrs, directive fail-closed detection for axiom / partial / ofReduceBool / unprefixed \"{sorry}\" (LeanHygiene.java:233-252), and hasOpenInterpBrace() via hasUnterminatedLiteralOrComment (LeanHygiene.java:284) uncovered. Please assert exact LeanDeclHygiene equality per hazard token and add targeted cases for those branches.",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "654afc2ef0aed887da43f3359c94f4ae529afe72",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "162168a8_abcc5a03",
+        "filename": "javatests/com/google/gitiles/lean/LeanHygieneAdversarialTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:42Z",
+      "side": 1,
+      "message": "Done. I replaced the 6-way OR assertion with exact per-hazard LeanDeclHygiene equality checks (including \u0027partial\u0027), and added tests for pendingAttrs-only and multi-line pendingAttrs hazard detection, directive axiom/partial/ofReduceBool/\"{sorry}\" checks, and hasUnterminatedLiteralOrComment on an open interpolation brace.",
+      "parentUuid": "d016877a_a0e9fbb3",
       "range": {
         "startLine": 296,
         "startChar": 0,
@@ -169,6 +319,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae2924a_a842ce87",
+        "filename": "javatests/com/google/gitiles/lean/LeanParserAdversarialTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:42Z",
+      "side": 1,
+      "message": "Done. I replaced .strip().isEmpty() with !LeanLexer.isLeanBlankLine(line.text()) in LeanParserAdversarialTest\u0027s line-coverage invariant check so dropped non-Lean Unicode or control whitespace lines fail.",
+      "parentUuid": "4a894f2c_4b5f396d",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "654afc2ef0aed887da43f3359c94f4ae529afe72",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61d67017_9656222f",
@@ -193,6 +368,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d046e60_aa42e9b5",
+        "filename": "javatests/com/google/gitiles/lean/LeanParserAdversarialTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:42Z",
+      "side": 1,
+      "message": "Done. I stripped all internal review/audit tracking tags from comments in LeanParserAdversarialTest and LeanHygieneAdversarialTest, and added the missing Cyrillic U+0430 case in unicodeLetterlikeDesync.",
+      "parentUuid": "61d67017_9656222f",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "654afc2ef0aed887da43f3359c94f4ae529afe72",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4320e41d_35449dc3",
@@ -206,6 +406,31 @@
       "writtenOn": "2026-11-23T20:54:22Z",
       "side": 1,
       "message": "Every declaration in reusedDeclLexStateDoesNotLeakAcrossDeclarations finishes with balanced delimiters, closed literals/comments, and InterpCmdState.INITIAL, so deleting lexState.reset() at LeanParser.java:590 still passes this test and the entire suite. Please start with a declaration that terminates with dirty lexical state (such as an unclosed \"(\" or unclosed \"throwErrorAt (\") followed by a clean declaration and a subsequent column-0 non-declaration line so leaking declLexState fails the test.",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "654afc2ef0aed887da43f3359c94f4ae529afe72",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01da79e8_069a55d3",
+        "filename": "javatests/com/google/gitiles/lean/LeanParserAdversarialTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:42Z",
+      "side": 1,
+      "message": "Done. I updated reusedDeclLexStateDoesNotLeakAcrossDeclarations to begin with a dirty unclosed \u0027throwErrorAt (\u0027 declaration followed by a clean declaration and a column-0 non-declaration line so omitting lexState.reset() fails the test.",
+      "parentUuid": "4320e41d_35449dc3",
       "range": {
         "startLine": 426,
         "startChar": 0,
