@@ -25,6 +25,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "289c60da_cbbff22b",
+        "filename": "java/com/google/gitiles/lean/LeanDiffEngine.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:49Z",
+      "side": 1,
+      "message": "Done. I delegated the int-depth alignLeanCodeLines overload to the HighlightState overload, bounded it with a per-call DiffBudget(null), and added direct tests for HighlightState propagation and the inline diff cell budget in LeanDiffEngineTest.",
+      "parentUuid": "e89d7fd8_cc9d7059",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9aeedf280b27019fc8d9bf00dc0255625aa775e9",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6854a693_928a3c16",
@@ -38,6 +63,31 @@
       "writtenOn": "2026-11-23T20:55:02Z",
       "side": 1,
       "message": "alignStructureFieldsForTesting (line 653) and 5-arg blockPairScore (line 861) have no callers in this change or downstream, and scoreIntervalPair (lines 1501-1516) duplicates the type-mismatch and declaration-identity fast paths from blockPairScore (lines 889-906). Please remove those two unused helpers, deduplicate the fast-path checks, and annotate test-only 2-arg buildDeclarationDiffData (line 658) and 2-arg buildPairedRow (line 721) with @VisibleForTesting (matching LeanRequestBudget).",
+      "range": {
+        "startLine": 653,
+        "startChar": 0,
+        "endLine": 661,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9aeedf280b27019fc8d9bf00dc0255625aa775e9",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e990c1_ce33997c",
+        "filename": "java/com/google/gitiles/lean/LeanDiffEngine.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:49Z",
+      "side": 1,
+      "message": "Done. I removed the dead alignStructureFieldsForTesting and 5-arg blockPairScore overloads, removed the redundant type-mismatch and declaration-identity checks from private blockPairScore, and annotated the 2-arg buildDeclarationDiffData and buildPairedRow helpers with @VisibleForTesting.",
+      "parentUuid": "6854a693_928a3c16",
       "range": {
         "startLine": 653,
         "startChar": 0,
@@ -73,6 +123,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "941a411a_46406625",
+        "filename": "java/com/google/gitiles/lean/LeanDiffEngine.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:49Z",
+      "side": 1,
+      "message": "Done. I renamed emptyDocChanged to hasEmptyDocComment and added regression tests in LeanDiffEngineAdversarialTest for empty MODULE_DOC fallback, SECTION_BANNER control chars, empty docComment (\"\"), adding/deleting blank lines between structure fields, and hiddenCharsPreservedInLines in DIRECTIVE.",
+      "parentUuid": "61000d9f_24132d1a",
+      "range": {
+        "startLine": 1085,
+        "startChar": 0,
+        "endLine": 1130,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9aeedf280b27019fc8d9bf00dc0255625aa775e9",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47213c63_ad6d9373",
@@ -86,6 +161,31 @@
       "writtenOn": "2026-11-23T20:55:02Z",
       "side": 1,
       "message": "LeanParser places inline @[...] attributes in both decl.attributes() and decl.signatureLines(), so scanning both here counts hidden or control characters inside an inline attribute twice. That triggers spurious raw lineDiff fallbacks on intact inline attributes, and can mask a dropped hidden character elsewhere in the declaration (for example, a trimmed doc-comment edge control char or malformed deriving line) when the duplicate count cancels out the missing character. Only scan standalone attributes not already present in signatureLines() (or drop the decl.attributes() loop so standalone attributes with hidden chars fall back to raw lineDiff).",
+      "range": {
+        "startLine": 1197,
+        "startChar": 0,
+        "endLine": 1203,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9aeedf280b27019fc8d9bf00dc0255625aa775e9",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f941d454_decc8512",
+        "filename": "java/com/google/gitiles/lean/LeanDiffEngine.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:49Z",
+      "side": 1,
+      "message": "Done. I removed the decl.attributes() scan from hiddenCharsPreservedInDecl so inline @[...] attributes are counted once via signatureLines() while standalone attribute diffs still fall back in buildPairedRow, and added intact, doc-masked, and standalone hidden-char attribute tests in LeanDiffEngineAdversarialTest.",
+      "parentUuid": "47213c63_ad6d9373",
       "range": {
         "startLine": 1197,
         "startChar": 0,
@@ -121,6 +221,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d09e863_84432f13",
+        "filename": "java/com/google/gitiles/lean/SequenceAligner.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:49Z",
+      "side": 1,
+      "message": "Done. I added the GapEditScorer exhaustion short-circuit before prefix/suffix trimming in computeDistanceFromContent, added tickAbort checks in both trimming loops, and bounded prefix/suffix work via budget.tryConsumeOverlapWork(1), with tests in SequenceAlignerAdversarialTest.",
+      "parentUuid": "0a0d055d_ad73a2d4",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9aeedf280b27019fc8d9bf00dc0255625aa775e9",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c0d58ec_b6d80d1e",
@@ -134,6 +259,31 @@
       "writtenOn": "2026-11-23T20:55:02Z",
       "side": 1,
       "message": "Shrinking this test to 6 declarations x 60 lines x 60 shared trailing tokens causes it to cross zero per-diff DP budgets: it uses 21,600 of 40,000 pair cells, 191,520 of 1,500,000 edit cells (suffix trimming collapses the shared tail before DP), and 360 of 2,000,000 inline diff cells. Increase the declaration count to at least 12 x 60 lines (43,200 \u003e 40,000) to exceed FILE_HOMOLOGOUS_PAIR_CELL_BUDGET, and append differing trailing tokens per line so suffix trimming does not collapse the shared middle and FILE_HOMOLOGOUS_EDIT_CELL_BUDGET and FILE_INLINE_DIFF_CELL_BUDGET are actually exercised.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9aeedf280b27019fc8d9bf00dc0255625aa775e9",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dce530d_67686135",
+        "filename": "javatests/com/google/gitiles/lean/LeanDiffEngineAdversarialTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:49Z",
+      "side": 1,
+      "message": "Done. I expanded adversarialMultiIntervalAndPairedDecls_stayWithinPerDiffBudget to 12 declarations x 60 lines with differing trailing tokens per line so suffix trimming no longer collapses the shared middle and FILE_HOMOLOGOUS_PAIR_CELL_BUDGET, FILE_HOMOLOGOUS_EDIT_CELL_BUDGET, and FILE_INLINE_DIFF_CELL_BUDGET are all exercised and asserted.",
+      "parentUuid": "8c0d58ec_b6d80d1e",
       "range": {
         "startLine": 211,
         "startChar": 0,
@@ -169,6 +319,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb18361_9441d92d",
+        "filename": "javatests/com/google/gitiles/lean/LeanDiffEngineAdversarialTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:49Z",
+      "side": 1,
+      "message": "Done. I removed all internal review, gate, and harness tags from LeanDiffEngineAdversarialTest and updated the comment to explain how maxDistance \u003d 0.6 length-ratio pruning skips the quadratic LCS DP on forward/reverse DIRECTIVE diffs and how the MODULE_DOC workload runs 74 LCS DPs before entering GapEditScorer.",
+      "parentUuid": "6d415a6b_ee5475b7",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9aeedf280b27019fc8d9bf00dc0255625aa775e9",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c15835f4_6a535dc1",
@@ -193,6 +368,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07cfbc4_b89b3e69",
+        "filename": "javatests/com/google/gitiles/lean/LeanDiffEngineAdversarialTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:49Z",
+      "side": 1,
+      "message": "Done. I replaced the wall-clock nanoTime check with deterministic AbortChecker abort tests covering interval tokenization, homologous fuzzy DP, inline computeSequenceDiff, and computeLinearExactAnchors.",
+      "parentUuid": "c15835f4_6a535dc1",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9aeedf280b27019fc8d9bf00dc0255625aa775e9",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83d9006e_2fdacc60",
@@ -206,6 +406,31 @@
       "writtenOn": "2026-11-23T20:55:02Z",
       "side": 1,
       "message": "Even with 2,500 x 20,000 tokens, calling the 2-arg alignHomologousItems uses the default maxDistance \u003d 0.6 and short-circuits via length-ratio pruning at SequenceAligner.java:404-411 (20_000 \u003e 4 * 5 and maxPossibleDice \u003e 0.6) before GapEditScorer.overlap is ever invoked, leaving Arrays.binarySearch in GapEditScorer.overlapBinarySearch unexecuted across all tests. Pass maxDistance \u003d 1.0 (or keep the length ratio within 5x with midA * midB \u003e MAX_EDIT_DISTANCE_CELLS and lenL \u003e 4 * lenS) with overlapping mid-vocabulary tokens, and assert pairing plus binary-search hits, misses, and overlap-budget exhaustion. Also update the line 212 comment to cite MAX_ALIGN_ITEMS_CELLS (10k) rather than 40k.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9aeedf280b27019fc8d9bf00dc0255625aa775e9",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea27d0a_017d693a",
+        "filename": "javatests/com/google/gitiles/lean/SequenceAlignerAdversarialTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-01T02:50:49Z",
+      "side": 1,
+      "message": "Done. I updated the MAX_ALIGN_ITEMS_CELLS comment to 10k and added maxDistance \u003d 1.0 overlapBinarySearch tests covering hits, below-min, mid-miss, above-max, and tail misses alongside MODIFIED item pairing.",
+      "parentUuid": "83d9006e_2fdacc60",
       "range": {
         "startLine": 212,
         "startChar": 0,
