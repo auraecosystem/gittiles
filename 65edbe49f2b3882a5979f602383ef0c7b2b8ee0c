@@ -33,6 +33,23 @@
       "message": "Java",
       "revId": "65edbe49f2b3882a5979f602383ef0c7b2b8ee0c",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c84a003_050c1c15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5362773
+      },
+      "writtenOn": "2026-12-01T09:11:01Z",
+      "side": 1,
+      "message": "Hello world",
+      "revId": "65edbe49f2b3882a5979f602383ef0c7b2b8ee0c",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ]
 }
